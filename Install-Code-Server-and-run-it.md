@@ -39,11 +39,22 @@ ln -s /data/data/com.termux/files/usr/bin/python $PREFIX/bin/python
 ```
 
 ## Install code-server
+
+> Version 4.6.0 have been tested.
+
 ```shell
-yarn global add code-server --unsafe-perm
+yarn global add code-server@4.6.0 --unsafe-perm
 ```
 
 It also requires some patches... these should you run as root
-```shell
 
+> You should not use this patch with another version...
+
+```shell
+sed -i -e 's|switch(process.platform)|switch("linux")|' $HOME/.config/yarn/global/node_modules/code-server/lib/vscode/out/vs/platform/terminal/node/ptyHostMain.js
 ```
+
+...then start your game changer and happy coding!
+```shell
+code-server --bind-addr 0.0.0.0:8446
+``` 
